@@ -82,6 +82,9 @@ export default function ContactSection() {
       formData.append("name", form.name);
       formData.append("email", form.email);
       formData.append("message", form.message);
+      // Extra fields to help prevent spam flagging:
+      formData.append("subject", `Portfolio Contact: Message from ${form.name}`);
+      formData.append("from_name", "Portfolio Contact Form");
       
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
